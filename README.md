@@ -1,70 +1,87 @@
-# Getting Started with Create React App
+# 🖼️ Image Generator com OpenAI e React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este projeto é uma aplicação simples em **React** que gera imagens a
+partir de descrições de texto utilizando a **API de geração de imagens
+da OpenAI** EM AULA GRAVADO.
 
-## Available Scripts
+## 🚀 Funcionalidades
 
-In the project directory, you can run:
+-   Caixa de texto para inserir a descrição da imagem desejada.
+-   Botão para gerar imagens via API da OpenAI.
+-   Exibição da imagem gerada em tempo real.
 
-### `npm start`
+## 📂 Estrutura do Projeto
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+    src/
+     ├── ImageGenerator.js   # Componente principal
+     ├── ImageGenerator.css  # Estilos do componente
+     └── index.js            # Ponto de entrada do React
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Tecnologias Utilizadas
 
-### `npm test`
+-   **React** (hooks: `useState`, `useRef`)
+-   **Fetch API** para requisições HTTP
+-   **OpenAI Image Generation API**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## ⚙️ Como Rodar o Projeto
 
-### `npm run build`
+1.  Clone este repositório:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+    ``` bash
+    git clone https://github.com/seu-usuario/image-generator.git
+    cd image-generator
+    ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2.  Instale as dependências:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+    ``` bash
+    npm install
+    ```
 
-### `npm run eject`
+3.  Configure sua **API Key** da OpenAI:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+    -   **⚠️ Importante:** nunca exponha sua chave diretamente no
+        frontend.
+    -   O código atual utiliza a key direto, apenas para testes.\
+    -   O recomendado é criar um **backend intermediário** para proteger
+        sua chave.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+    No arquivo `ImageGenerator.js`, substitua:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+    ``` js
+    Authorization: "Bearer SUA_API_KEY"
+    ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4.  Rode o projeto:
 
-## Learn More
+    ``` bash
+    npm start
+    ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+5.  Abra no navegador:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+        http://localhost:3000
 
-### Code Splitting
+## ⚠️ Observações Importantes
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+-   O endpoint usado (`/v1/images/generations`) é o modelo **antigo**.\
+    Hoje a OpenAI recomenda usar o modelo **`gpt-image-1`**.
+-   **Nunca deixe sua API Key exposta no frontend.**\
+    Se for publicar esse projeto, crie um **servidor backend** para
+    fazer as chamadas à API.
+-   Se a API retornar erro, a aplicação pode quebrar --- é recomendável
+    adicionar **tratamento de erros**.
 
-### Analyzing the Bundle Size
+## 📌 Exemplo de Uso
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Digite algo como:
 
-### Making a Progressive Web App
+    Um gato astronauta no espaço segurando uma pizza
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+E clique em **Gerar Imagem**. A imagem aparecerá logo abaixo.
 
-### Advanced Configuration
+------------------------------------------------------------------------
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+💡 **Próximos Passos** - Migrar para `gpt-image-1`. - Criar backend em
+Node/Express ou Next.js para proteger a chave. - Melhorar tratamento de
+erros e loading state.
